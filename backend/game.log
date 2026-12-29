@@ -1,0 +1,661 @@
+2026-12-28 06:38:21,808 [WARNING] django.request: Not Found: /api/lobby/
+2026-12-28 06:38:21,813 [WARNING] django.request: Not Found: /api/lobby/
+2026-12-28 06:38:21,818 [WARNING] django.request: Not Found: /api/lobby/
+2026-12-28 06:40:42,938 [INFO] services.game_service: Лобби 1 создано
+2026-12-28 06:40:42,946 [INFO] services.game_service: Игрок A добавлен в лобби 1
+2026-12-28 06:40:42,952 [INFO] services.game_service: Игрок B добавлен в лобби 1
+2026-12-28 06:40:42,961 [ERROR] django.request: Internal Server Error: /api/game/1/start/
+Traceback (most recent call last):
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\views\decorators\csrf.py", line 64, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\api\views.py", line 62, in start_game
+    response_dto: StartGameResponseDto = service.start_game(game_id)
+                                         ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\services\game_service.py", line 129, in start_game
+    players: list[Player] = [self._load_player(pid) for pid in game.queue]
+                             ~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\services\game_service.py", line 378, in _load_player
+    else HumanPlayer(model.nickname, player_id=model.id)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: HumanPlayer.__init__() got an unexpected keyword argument 'player_id'
+2026-12-28 06:40:43,011 [INFO] services.game_service: Лобби 2 создано
+2026-12-28 06:40:43,017 [INFO] services.game_service: Игрок Katya добавлен в лобби 2
+2026-12-28 06:40:43,026 [INFO] services.game_service: Бот добавлен в лобби 2
+2026-12-28 06:40:43,028 [WARNING] django.request: Bad Request: /api/lobby/2/player/
+2026-12-28 06:40:43,030 [ERROR] django.request: Internal Server Error: /api/game/2/start/
+Traceback (most recent call last):
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\core\handlers\base.py", line 199, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\views\decorators\csrf.py", line 64, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\django\views\generic\base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\.venv\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\api\views.py", line 62, in start_game
+    response_dto: StartGameResponseDto = service.start_game(game_id)
+                                         ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\services\game_service.py", line 129, in start_game
+    players: list[Player] = [self._load_player(pid) for pid in game.queue]
+                             ~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\services\game_service.py", line 378, in _load_player
+    else HumanPlayer(model.nickname, player_id=model.id)
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: HumanPlayer.__init__() got an unexpected keyword argument 'player_id'
+2026-12-28 06:40:43,038 [INFO] services.game_service: Лобби 3 создано
+2026-12-28 06:40:43,050 [INFO] services.game_service: Игрок P0 добавлен в лобби 3
+2026-12-28 06:40:43,056 [INFO] services.game_service: Игрок P1 добавлен в лобби 3
+2026-12-28 06:40:43,061 [INFO] services.game_service: Игрок P2 добавлен в лобби 3
+2026-12-28 06:40:43,067 [INFO] services.game_service: Игрок P3 добавлен в лобби 3
+2026-12-28 06:40:43,070 [WARNING] django.request: Bad Request: /api/lobby/3/player/
+2026-12-28 06:42:13,424 [INFO] services.game_service: Лобби 1 создано
+2026-12-28 06:42:13,432 [INFO] services.game_service: Игрок A добавлен в лобби 1
+2026-12-28 06:42:13,437 [INFO] services.game_service: Игрок B добавлен в лобби 1
+2026-12-28 06:42:13,447 [INFO] services.game_service: Игра 1 началась
+2026-12-28 06:42:13,456 [WARNING] django.request: Bad Request: /api/game/1/play/
+2026-12-28 06:42:13,461 [INFO] services.game_service: Лобби 2 создано
+2026-12-28 06:42:13,467 [INFO] services.game_service: Игрок Katya добавлен в лобби 2
+2026-12-28 06:42:13,473 [INFO] services.game_service: Бот добавлен в лобби 2
+2026-12-28 06:42:13,476 [WARNING] django.request: Bad Request: /api/lobby/2/player/
+2026-12-28 06:42:13,484 [INFO] services.game_service: Игра 2 началась
+2026-12-28 06:42:13,494 [INFO] services.game_service: Жребий: первый игрок id=3
+2026-12-28 06:42:13,520 [INFO] services.game_service: Лобби 3 создано
+2026-12-28 06:42:13,525 [INFO] services.game_service: Игрок P0 добавлен в лобби 3
+2026-12-28 06:42:13,531 [INFO] services.game_service: Игрок P1 добавлен в лобби 3
+2026-12-28 06:42:13,536 [INFO] services.game_service: Игрок P2 добавлен в лобби 3
+2026-12-28 06:42:13,542 [INFO] services.game_service: Игрок P3 добавлен в лобби 3
+2026-12-28 06:42:13,545 [WARNING] django.request: Bad Request: /api/lobby/3/player/
+2026-12-28 06:44:29,660 [INFO] services.game_service: Лобби 1 создано
+2026-12-28 06:44:29,668 [INFO] services.game_service: Игрок A добавлен в лобби 1
+2026-12-28 06:44:29,673 [INFO] services.game_service: Игрок B добавлен в лобби 1
+2026-12-28 06:44:29,682 [INFO] services.game_service: Игра 1 началась
+2026-12-28 06:44:29,689 [WARNING] django.request: Bad Request: /api/lobby/1/player/
+2026-12-28 06:44:29,693 [INFO] services.game_service: Лобби 2 создано
+2026-12-28 06:44:29,699 [INFO] services.game_service: Игрок A добавлен в лобби 2
+2026-12-28 06:44:29,704 [INFO] services.game_service: Игрок B добавлен в лобби 2
+2026-12-28 06:44:29,713 [INFO] services.game_service: Игра 2 началась
+2026-12-28 06:44:29,721 [WARNING] django.request: Bad Request: /api/game/2/play/
+2026-12-28 06:44:29,725 [INFO] services.game_service: Лобби 3 создано
+2026-12-28 06:44:29,730 [INFO] services.game_service: Игрок A добавлен в лобби 3
+2026-12-28 06:44:29,736 [INFO] services.game_service: Игрок B добавлен в лобби 3
+2026-12-28 06:44:29,746 [INFO] services.game_service: Игра 3 началась
+2026-12-28 06:44:29,755 [WARNING] django.request: Bad Request: /api/game/3/play/
+2026-12-28 06:44:29,759 [INFO] services.game_service: Лобби 4 создано
+2026-12-28 06:44:29,766 [INFO] services.game_service: Игрок A добавлен в лобби 4
+2026-12-28 06:44:29,771 [INFO] services.game_service: Игрок B добавлен в лобби 4
+2026-12-28 06:44:29,781 [INFO] services.game_service: Игра 4 началась
+2026-12-28 06:44:29,788 [WARNING] django.request: Bad Request: /api/game/4/play/
+2026-12-28 06:44:29,792 [INFO] services.game_service: Лобби 5 создано
+2026-12-28 06:44:29,797 [INFO] services.game_service: Игрок A добавлен в лобби 5
+2026-12-28 06:44:29,803 [INFO] services.game_service: Игрок B добавлен в лобби 5
+2026-12-28 06:44:29,810 [INFO] services.game_service: Игра 5 началась
+2026-12-28 06:44:29,817 [INFO] services.game_service: Жребий: первый игрок id=10
+2026-12-28 06:44:29,823 [INFO] services.game_service: Лобби 6 создано
+2026-12-28 06:44:29,828 [INFO] services.game_service: Игрок A добавлен в лобби 6
+2026-12-28 06:44:29,834 [INFO] services.game_service: Игрок B добавлен в лобби 6
+2026-12-28 06:44:29,840 [INFO] services.game_service: Игрок C добавлен в лобби 6
+2026-12-28 06:44:29,855 [INFO] services.game_service: Игра 6 началась
+2026-12-28 06:44:29,867 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:44:29,882 [INFO] services.game_service: Лобби 7 создано
+2026-12-28 06:44:29,887 [INFO] services.game_service: Игрок A добавлен в лобби 7
+2026-12-28 06:44:29,892 [INFO] services.game_service: Игрок B добавлен в лобби 7
+2026-12-28 06:44:29,900 [INFO] services.game_service: Игра 7 началась
+2026-12-28 06:44:29,914 [INFO] services.game_service: Игрок A взял карту green skip
+2026-12-28 06:44:29,922 [INFO] services.game_service: Лобби 8 создано
+2026-12-28 06:44:29,926 [INFO] services.game_service: Игрок A добавлен в лобби 8
+2026-12-28 06:44:29,930 [WARNING] django.request: Bad Request: /api/lobby/8/player/
+2026-12-28 06:44:29,933 [INFO] services.game_service: Лобби 9 создано
+2026-12-28 06:44:29,938 [INFO] services.game_service: Игрок A добавлен в лобби 9
+2026-12-28 06:44:29,941 [WARNING] django.request: Bad Request: /api/lobby/9/player/
+2026-12-28 06:44:29,945 [INFO] services.game_service: Лобби 10 создано
+2026-12-28 06:44:29,950 [INFO] services.game_service: Игрок Katya добавлен в лобби 10
+2026-12-28 06:44:29,955 [INFO] services.game_service: Бот добавлен в лобби 10
+2026-12-28 06:44:29,957 [WARNING] django.request: Bad Request: /api/lobby/10/player/
+2026-12-28 06:44:29,974 [INFO] services.game_service: Игра 10 началась
+2026-12-28 06:44:29,987 [INFO] services.game_service: Жребий: первый игрок id=18
+2026-12-28 06:44:30,013 [INFO] services.game_service: Лобби 11 создано
+2026-12-28 06:44:30,018 [INFO] services.game_service: Игрок P0 добавлен в лобби 11
+2026-12-28 06:44:30,026 [INFO] services.game_service: Игрок P1 добавлен в лобби 11
+2026-12-28 06:44:30,031 [INFO] services.game_service: Игрок P2 добавлен в лобби 11
+2026-12-28 06:44:30,036 [INFO] services.game_service: Игрок P3 добавлен в лобби 11
+2026-12-28 06:44:30,040 [WARNING] django.request: Bad Request: /api/lobby/11/player/
+2026-12-28 06:44:30,044 [INFO] services.game_service: Лобби 12 создано
+2026-12-28 06:44:30,049 [INFO] services.game_service: Игрок A добавлен в лобби 12
+2026-12-28 06:44:30,054 [INFO] services.game_service: Игрок B добавлен в лобби 12
+2026-12-28 06:44:30,063 [INFO] services.game_service: Игра 12 началась
+2026-12-28 06:44:30,076 [INFO] services.game_service: Игрок A взял карту red 1
+2026-12-28 06:44:30,085 [INFO] services.game_service: Лобби 13 создано
+2026-12-28 06:44:30,090 [INFO] services.game_service: Игрок A добавлен в лобби 13
+2026-12-28 06:44:30,095 [INFO] services.game_service: Игрок B добавлен в лобби 13
+2026-12-28 06:44:30,101 [INFO] services.game_service: Игрок C добавлен в лобби 13
+2026-12-28 06:44:30,112 [INFO] services.game_service: Игра 13 началась
+2026-12-28 06:44:30,123 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:44:30,134 [INFO] services.game_service: Лобби 14 создано
+2026-12-28 06:44:30,140 [INFO] services.game_service: Игрок A добавлен в лобби 14
+2026-12-28 06:44:30,145 [INFO] services.game_service: Игрок B добавлен в лобби 14
+2026-12-28 06:44:30,151 [INFO] services.game_service: Игрок C добавлен в лобби 14
+2026-12-28 06:44:30,161 [INFO] services.game_service: Игра 14 началась
+2026-12-28 06:44:30,173 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:44:30,184 [INFO] services.game_service: Лобби 15 создано
+2026-12-28 06:44:30,189 [INFO] services.game_service: Игрок A добавлен в лобби 15
+2026-12-28 06:44:30,195 [INFO] services.game_service: Игрок B добавлен в лобби 15
+2026-12-28 06:44:30,203 [INFO] services.game_service: Игра 15 началась
+2026-12-28 06:44:30,212 [WARNING] django.request: Bad Request: /api/game/15/play/
+2026-12-28 06:44:30,216 [INFO] services.game_service: Лобби 16 создано
+2026-12-28 06:44:30,222 [INFO] services.game_service: Игрок A добавлен в лобби 16
+2026-12-28 06:44:30,227 [INFO] services.game_service: Игрок B добавлен в лобби 16
+2026-12-28 06:44:30,235 [INFO] services.game_service: Игра 16 началась
+2026-12-28 06:44:30,246 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:44:30,258 [INFO] services.game_service: Лобби 17 создано
+2026-12-28 06:44:30,263 [INFO] services.game_service: Игрок A добавлен в лобби 17
+2026-12-28 06:44:30,269 [INFO] services.game_service: Игрок B добавлен в лобби 17
+2026-12-28 06:44:30,279 [INFO] services.game_service: Игра 17 началась
+2026-12-28 06:44:30,294 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:48:06,245 [INFO] services.game_service: Лобби 1 создано
+2026-12-28 06:48:06,253 [INFO] services.game_service: Игрок A добавлен в лобби 1
+2026-12-28 06:48:06,260 [INFO] services.game_service: Игрок B добавлен в лобби 1
+2026-12-28 06:48:06,269 [INFO] services.game_service: Игра 1 началась
+2026-12-28 06:48:06,277 [WARNING] django.request: Bad Request: /api/lobby/1/player/
+2026-12-28 06:48:06,282 [INFO] services.game_service: Лобби 2 создано
+2026-12-28 06:48:06,288 [INFO] services.game_service: Игрок A добавлен в лобби 2
+2026-12-28 06:48:06,293 [INFO] services.game_service: Игрок B добавлен в лобби 2
+2026-12-28 06:48:06,303 [INFO] services.game_service: Игра 2 началась
+2026-12-28 06:48:06,310 [WARNING] django.request: Bad Request: /api/game/2/play/
+2026-12-28 06:48:06,314 [INFO] services.game_service: Лобби 3 создано
+2026-12-28 06:48:06,320 [INFO] services.game_service: Игрок A добавлен в лобби 3
+2026-12-28 06:48:06,326 [INFO] services.game_service: Игрок B добавлен в лобби 3
+2026-12-28 06:48:06,335 [INFO] services.game_service: Игра 3 началась
+2026-12-28 06:48:06,345 [WARNING] django.request: Bad Request: /api/game/3/play/
+2026-12-28 06:48:06,349 [INFO] services.game_service: Лобби 4 создано
+2026-12-28 06:48:06,354 [INFO] services.game_service: Игрок A добавлен в лобби 4
+2026-12-28 06:48:06,360 [INFO] services.game_service: Игрок B добавлен в лобби 4
+2026-12-28 06:48:06,368 [INFO] services.game_service: Игра 4 началась
+2026-12-28 06:48:06,375 [WARNING] django.request: Bad Request: /api/game/4/play/
+2026-12-28 06:48:06,378 [INFO] services.game_service: Лобби 5 создано
+2026-12-28 06:48:06,384 [INFO] services.game_service: Игрок A добавлен в лобби 5
+2026-12-28 06:48:06,389 [INFO] services.game_service: Игрок B добавлен в лобби 5
+2026-12-28 06:48:06,398 [INFO] services.game_service: Игра 5 началась
+2026-12-28 06:48:06,407 [INFO] services.game_service: Жребий: первый игрок id=10
+2026-12-28 06:48:06,413 [INFO] services.game_service: Лобби 6 создано
+2026-12-28 06:48:06,419 [INFO] services.game_service: Игрок A добавлен в лобби 6
+2026-12-28 06:48:06,424 [INFO] services.game_service: Игрок B добавлен в лобби 6
+2026-12-28 06:48:06,429 [INFO] services.game_service: Игрок C добавлен в лобби 6
+2026-12-28 06:48:06,440 [INFO] services.game_service: Игра 6 началась
+2026-12-28 06:48:06,454 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:48:06,468 [INFO] services.game_service: Лобби 7 создано
+2026-12-28 06:48:06,473 [INFO] services.game_service: Игрок A добавлен в лобби 7
+2026-12-28 06:48:06,478 [INFO] services.game_service: Игрок B добавлен в лобби 7
+2026-12-28 06:48:06,486 [INFO] services.game_service: Игра 7 началась
+2026-12-28 06:48:06,499 [INFO] services.game_service: Игрок A взял карту green 2
+2026-12-28 06:48:06,507 [INFO] services.game_service: Лобби 8 создано
+2026-12-28 06:48:06,513 [INFO] services.game_service: Игрок A добавлен в лобби 8
+2026-12-28 06:48:06,516 [WARNING] django.request: Bad Request: /api/lobby/8/player/
+2026-12-28 06:48:06,520 [INFO] services.game_service: Лобби 9 создано
+2026-12-28 06:48:06,526 [INFO] services.game_service: Игрок A добавлен в лобби 9
+2026-12-28 06:48:06,528 [WARNING] django.request: Bad Request: /api/lobby/9/player/
+2026-12-28 06:48:06,532 [INFO] services.game_service: Лобби 10 создано
+2026-12-28 06:48:06,537 [INFO] services.game_service: Игрок Katya добавлен в лобби 10
+2026-12-28 06:48:06,542 [INFO] services.game_service: Бот добавлен в лобби 10
+2026-12-28 06:48:06,544 [WARNING] django.request: Bad Request: /api/lobby/10/player/
+2026-12-28 06:48:06,553 [INFO] services.game_service: Игра 10 началась
+2026-12-28 06:48:06,562 [INFO] services.game_service: Жребий: первый игрок id=18
+2026-12-28 06:48:06,580 [INFO] services.game_service: Лобби 11 создано
+2026-12-28 06:48:06,586 [INFO] services.game_service: Игрок P0 добавлен в лобби 11
+2026-12-28 06:48:06,591 [INFO] services.game_service: Игрок P1 добавлен в лобби 11
+2026-12-28 06:48:06,598 [INFO] services.game_service: Игрок P2 добавлен в лобби 11
+2026-12-28 06:48:06,603 [INFO] services.game_service: Игрок P3 добавлен в лобби 11
+2026-12-28 06:48:06,607 [WARNING] django.request: Bad Request: /api/lobby/11/player/
+2026-12-28 06:48:06,611 [INFO] services.game_service: Лобби 12 создано
+2026-12-28 06:48:06,617 [INFO] services.game_service: Игрок A добавлен в лобби 12
+2026-12-28 06:48:06,623 [INFO] services.game_service: Игрок B добавлен в лобби 12
+2026-12-28 06:48:06,633 [INFO] services.game_service: Игра 12 началась
+2026-12-28 06:48:06,646 [INFO] services.game_service: Игрок A взял карту red 1
+2026-12-28 06:48:06,655 [INFO] services.game_service: Лобби 13 создано
+2026-12-28 06:48:06,662 [INFO] services.game_service: Игрок A добавлен в лобби 13
+2026-12-28 06:48:06,670 [INFO] services.game_service: Игрок B добавлен в лобби 13
+2026-12-28 06:48:06,679 [INFO] services.game_service: Игрок C добавлен в лобби 13
+2026-12-28 06:48:06,695 [INFO] services.game_service: Игра 13 началась
+2026-12-28 06:48:06,716 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:48:06,732 [INFO] services.game_service: Лобби 14 создано
+2026-12-28 06:48:06,741 [INFO] services.game_service: Игрок A добавлен в лобби 14
+2026-12-28 06:48:06,749 [INFO] services.game_service: Игрок B добавлен в лобби 14
+2026-12-28 06:48:06,756 [INFO] services.game_service: Игрок C добавлен в лобби 14
+2026-12-28 06:48:06,770 [INFO] services.game_service: Игра 14 началась
+2026-12-28 06:48:06,784 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:48:06,796 [INFO] services.game_service: Лобби 15 создано
+2026-12-28 06:48:06,802 [INFO] services.game_service: Игрок A добавлен в лобби 15
+2026-12-28 06:48:06,808 [INFO] services.game_service: Игрок B добавлен в лобби 15
+2026-12-28 06:48:06,816 [INFO] services.game_service: Игра 15 началась
+2026-12-28 06:48:06,825 [WARNING] django.request: Bad Request: /api/game/15/play/
+2026-12-28 06:48:06,828 [INFO] services.game_service: Лобби 16 создано
+2026-12-28 06:48:06,834 [INFO] services.game_service: Игрок A добавлен в лобби 16
+2026-12-28 06:48:06,840 [INFO] services.game_service: Игрок B добавлен в лобби 16
+2026-12-28 06:48:06,848 [INFO] services.game_service: Игра 16 началась
+2026-12-28 06:48:06,858 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:48:06,869 [INFO] services.game_service: Лобби 17 создано
+2026-12-28 06:48:06,875 [INFO] services.game_service: Игрок A добавлен в лобби 17
+2026-12-28 06:48:06,880 [INFO] services.game_service: Игрок B добавлен в лобби 17
+2026-12-28 06:48:06,888 [INFO] services.game_service: Игра 17 началась
+2026-12-28 06:48:06,898 [INFO] services.game_service: Игрок A победил!
+2026-12-28 06:48:46,548 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-12-28 06:56:16,291 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-12-28 07:09:29,978 [INFO] django.utils.autoreload: C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\config\settings.py changed, reloading.
+2026-12-28 07:09:30,732 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-12-28 07:09:32,147 [INFO] django.utils.autoreload: C:\Users\user\University\2_kurs_(mag)\Python\UNO\backend\config\settings.py changed, reloading.
+2026-12-28 07:09:32,812 [INFO] django.utils.autoreload: Watching for file changes with StatReloader
+2026-12-28 07:26:20,956 [INFO] services.game_service: Лобби 1 создано
+2026-12-28 07:26:20,964 [INFO] services.game_service: Игрок A добавлен в лобби 1
+2026-12-28 07:26:20,971 [INFO] services.game_service: Игрок B добавлен в лобби 1
+2026-12-28 07:26:20,983 [INFO] services.game_service: Игра 1 началась
+2026-12-28 07:26:20,991 [WARNING] django.request: Bad Request: /api/lobby/1/player/
+2026-12-28 07:26:20,996 [INFO] services.game_service: Лобби 2 создано
+2026-12-28 07:26:21,002 [INFO] services.game_service: Игрок A добавлен в лобби 2
+2026-12-28 07:26:21,011 [INFO] services.game_service: Игрок B добавлен в лобби 2
+2026-12-28 07:26:21,020 [INFO] services.game_service: Игра 2 началась
+2026-12-28 07:26:21,028 [WARNING] django.request: Bad Request: /api/game/2/play/
+2026-12-28 07:26:21,032 [INFO] services.game_service: Лобби 3 создано
+2026-12-28 07:26:21,038 [INFO] services.game_service: Игрок A добавлен в лобби 3
+2026-12-28 07:26:21,045 [INFO] services.game_service: Игрок B добавлен в лобби 3
+2026-12-28 07:26:21,053 [INFO] services.game_service: Игра 3 началась
+2026-12-28 07:26:21,062 [WARNING] django.request: Bad Request: /api/game/3/play/
+2026-12-28 07:26:21,065 [INFO] services.game_service: Лобби 4 создано
+2026-12-28 07:26:21,071 [INFO] services.game_service: Игрок A добавлен в лобби 4
+2026-12-28 07:26:21,076 [INFO] services.game_service: Игрок B добавлен в лобби 4
+2026-12-28 07:26:21,084 [INFO] services.game_service: Игра 4 началась
+2026-12-28 07:26:21,091 [WARNING] django.request: Bad Request: /api/game/4/play/
+2026-12-28 07:26:21,095 [INFO] services.game_service: Лобби 5 создано
+2026-12-28 07:26:21,100 [INFO] services.game_service: Игрок A добавлен в лобби 5
+2026-12-28 07:26:21,106 [INFO] services.game_service: Игрок B добавлен в лобби 5
+2026-12-28 07:26:21,114 [INFO] services.game_service: Игра 5 началась
+2026-12-28 07:26:21,124 [INFO] services.game_service: Жребий: первый игрок id=10
+2026-12-28 07:26:21,130 [INFO] services.game_service: Лобби 6 создано
+2026-12-28 07:26:21,135 [INFO] services.game_service: Игрок A добавлен в лобби 6
+2026-12-28 07:26:21,140 [INFO] services.game_service: Игрок B добавлен в лобби 6
+2026-12-28 07:26:21,145 [INFO] services.game_service: Игрок C добавлен в лобби 6
+2026-12-28 07:26:21,156 [INFO] services.game_service: Игра 6 началась
+2026-12-28 07:26:21,167 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:26:21,182 [INFO] services.game_service: Лобби 7 создано
+2026-12-28 07:26:21,187 [INFO] services.game_service: Игрок A добавлен в лобби 7
+2026-12-28 07:26:21,193 [INFO] services.game_service: Игрок B добавлен в лобби 7
+2026-12-28 07:26:21,201 [INFO] services.game_service: Игра 7 началась
+2026-12-28 07:26:21,213 [INFO] services.game_service: Игрок A взял карту blue skip
+2026-12-28 07:26:21,221 [INFO] services.game_service: Лобби 8 создано
+2026-12-28 07:26:21,226 [INFO] services.game_service: Игрок A добавлен в лобби 8
+2026-12-28 07:26:21,229 [WARNING] django.request: Bad Request: /api/lobby/8/player/
+2026-12-28 07:26:21,232 [INFO] services.game_service: Лобби 9 создано
+2026-12-28 07:26:21,238 [INFO] services.game_service: Игрок A добавлен в лобби 9
+2026-12-28 07:26:21,243 [WARNING] django.request: Bad Request: /api/lobby/9/player/
+2026-12-28 07:26:21,247 [INFO] services.game_service: Лобби 10 создано
+2026-12-28 07:26:21,253 [INFO] services.game_service: Игрок Katya добавлен в лобби 10
+2026-12-28 07:26:21,258 [INFO] services.game_service: Бот добавлен в лобби 10
+2026-12-28 07:26:21,260 [WARNING] django.request: Bad Request: /api/lobby/10/player/
+2026-12-28 07:26:21,268 [INFO] services.game_service: Игра 10 началась
+2026-12-28 07:26:21,276 [INFO] services.game_service: Жребий: первый игрок id=19
+2026-12-28 07:26:21,291 [WARNING] django.request: Bad Request: /api/game/10/play/
+2026-12-28 07:26:21,295 [INFO] services.game_service: Лобби 11 создано
+2026-12-28 07:26:21,300 [INFO] services.game_service: Игрок P0 добавлен в лобби 11
+2026-12-28 07:26:21,305 [INFO] services.game_service: Игрок P1 добавлен в лобби 11
+2026-12-28 07:26:21,310 [INFO] services.game_service: Игрок P2 добавлен в лобби 11
+2026-12-28 07:26:21,315 [INFO] services.game_service: Игрок P3 добавлен в лобби 11
+2026-12-28 07:26:21,318 [WARNING] django.request: Bad Request: /api/lobby/11/player/
+2026-12-28 07:26:21,322 [INFO] services.game_service: Лобби 12 создано
+2026-12-28 07:26:21,327 [INFO] services.game_service: Игрок A добавлен в лобби 12
+2026-12-28 07:26:21,332 [INFO] services.game_service: Игрок B добавлен в лобби 12
+2026-12-28 07:26:21,340 [INFO] services.game_service: Игра 12 началась
+2026-12-28 07:26:21,352 [INFO] services.game_service: Игрок A взял карту red 1
+2026-12-28 07:26:21,360 [INFO] services.game_service: Лобби 13 создано
+2026-12-28 07:26:21,366 [INFO] services.game_service: Игрок A добавлен в лобби 13
+2026-12-28 07:26:21,372 [INFO] services.game_service: Игрок B добавлен в лобби 13
+2026-12-28 07:26:21,383 [INFO] services.game_service: Игрок C добавлен в лобби 13
+2026-12-28 07:26:21,399 [INFO] services.game_service: Игра 13 началась
+2026-12-28 07:26:21,416 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:26:21,429 [INFO] services.game_service: Лобби 14 создано
+2026-12-28 07:26:21,436 [INFO] services.game_service: Игрок A добавлен в лобби 14
+2026-12-28 07:26:21,441 [INFO] services.game_service: Игрок B добавлен в лобби 14
+2026-12-28 07:26:21,447 [INFO] services.game_service: Игрок C добавлен в лобби 14
+2026-12-28 07:26:21,457 [INFO] services.game_service: Игра 14 началась
+2026-12-28 07:26:21,468 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:26:21,480 [INFO] services.game_service: Лобби 15 создано
+2026-12-28 07:26:21,485 [INFO] services.game_service: Игрок A добавлен в лобби 15
+2026-12-28 07:26:21,492 [INFO] services.game_service: Игрок B добавлен в лобби 15
+2026-12-28 07:26:21,500 [INFO] services.game_service: Игра 15 началась
+2026-12-28 07:26:21,508 [WARNING] django.request: Bad Request: /api/game/15/play/
+2026-12-28 07:26:21,511 [INFO] services.game_service: Лобби 16 создано
+2026-12-28 07:26:21,517 [INFO] services.game_service: Игрок A добавлен в лобби 16
+2026-12-28 07:26:21,522 [INFO] services.game_service: Игрок B добавлен в лобби 16
+2026-12-28 07:26:21,530 [INFO] services.game_service: Игра 16 началась
+2026-12-28 07:26:21,540 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:26:21,549 [INFO] services.game_service: Лобби 17 создано
+2026-12-28 07:26:21,555 [INFO] services.game_service: Игрок A добавлен в лобби 17
+2026-12-28 07:26:21,560 [INFO] services.game_service: Игрок B добавлен в лобби 17
+2026-12-28 07:26:21,567 [INFO] services.game_service: Игра 17 началась
+2026-12-28 07:26:21,578 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:29:49,135 [INFO] services.game_service: Лобби 1 создано
+2026-12-28 07:29:49,143 [INFO] services.game_service: Игрок A добавлен в лобби 1
+2026-12-28 07:29:49,151 [INFO] services.game_service: Игрок B добавлен в лобби 1
+2026-12-28 07:29:49,166 [INFO] services.game_service: Игра 1 началась
+2026-12-28 07:29:49,176 [WARNING] django.request: Bad Request: /api/lobby/1/player/
+2026-12-28 07:29:49,183 [INFO] services.game_service: Лобби 2 создано
+2026-12-28 07:29:49,189 [INFO] services.game_service: Игрок A добавлен в лобби 2
+2026-12-28 07:29:49,195 [INFO] services.game_service: Игрок B добавлен в лобби 2
+2026-12-28 07:29:49,205 [INFO] services.game_service: Игра 2 началась
+2026-12-28 07:29:49,212 [WARNING] django.request: Bad Request: /api/game/2/play/
+2026-12-28 07:29:49,216 [INFO] services.game_service: Лобби 3 создано
+2026-12-28 07:29:49,223 [INFO] services.game_service: Игрок A добавлен в лобби 3
+2026-12-28 07:29:49,229 [INFO] services.game_service: Игрок B добавлен в лобби 3
+2026-12-28 07:29:49,237 [INFO] services.game_service: Игра 3 началась
+2026-12-28 07:29:49,245 [WARNING] django.request: Bad Request: /api/game/3/play/
+2026-12-28 07:29:49,249 [INFO] services.game_service: Лобби 4 создано
+2026-12-28 07:29:49,254 [INFO] services.game_service: Игрок A добавлен в лобби 4
+2026-12-28 07:29:49,259 [INFO] services.game_service: Игрок B добавлен в лобби 4
+2026-12-28 07:29:49,267 [INFO] services.game_service: Игра 4 началась
+2026-12-28 07:29:49,274 [WARNING] django.request: Bad Request: /api/game/4/play/
+2026-12-28 07:29:49,278 [INFO] services.game_service: Лобби 5 создано
+2026-12-28 07:29:49,283 [INFO] services.game_service: Игрок A добавлен в лобби 5
+2026-12-28 07:29:49,287 [INFO] services.game_service: Игрок B добавлен в лобби 5
+2026-12-28 07:29:49,295 [INFO] services.game_service: Игра 5 началась
+2026-12-28 07:29:49,305 [INFO] services.game_service: Жребий: первый игрок id=10
+2026-12-28 07:29:49,311 [INFO] services.game_service: Лобби 6 создано
+2026-12-28 07:29:49,316 [INFO] services.game_service: Игрок A добавлен в лобби 6
+2026-12-28 07:29:49,320 [INFO] services.game_service: Игрок B добавлен в лобби 6
+2026-12-28 07:29:49,326 [INFO] services.game_service: Игрок C добавлен в лобби 6
+2026-12-28 07:29:49,336 [INFO] services.game_service: Игра 6 началась
+2026-12-28 07:29:49,346 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:29:49,360 [INFO] services.game_service: Лобби 7 создано
+2026-12-28 07:29:49,365 [INFO] services.game_service: Игрок A добавлен в лобби 7
+2026-12-28 07:29:49,369 [INFO] services.game_service: Игрок B добавлен в лобби 7
+2026-12-28 07:29:49,377 [INFO] services.game_service: Игра 7 началась
+2026-12-28 07:29:49,390 [INFO] services.game_service: Игрок A взял карту yellow 9
+2026-12-28 07:29:49,397 [INFO] services.game_service: Лобби 8 создано
+2026-12-28 07:29:49,402 [INFO] services.game_service: Игрок A добавлен в лобби 8
+2026-12-28 07:29:49,405 [WARNING] django.request: Bad Request: /api/lobby/8/player/
+2026-12-28 07:29:49,409 [INFO] services.game_service: Лобби 9 создано
+2026-12-28 07:29:49,414 [INFO] services.game_service: Игрок A добавлен в лобби 9
+2026-12-28 07:29:49,417 [WARNING] django.request: Bad Request: /api/lobby/9/player/
+2026-12-28 07:29:49,421 [INFO] services.game_service: Лобби 10 создано
+2026-12-28 07:29:49,427 [INFO] services.game_service: Игрок Katya добавлен в лобби 10
+2026-12-28 07:29:49,433 [INFO] services.game_service: Бот добавлен в лобби 10
+2026-12-28 07:29:49,435 [WARNING] django.request: Bad Request: /api/lobby/10/player/
+2026-12-28 07:29:49,444 [INFO] services.game_service: Игра 10 началась
+2026-12-28 07:29:49,452 [INFO] services.game_service: Жребий: первый игрок id=19
+2026-12-28 07:29:49,491 [INFO] services.game_service: Лобби 11 создано
+2026-12-28 07:29:49,495 [INFO] services.game_service: Игрок P0 добавлен в лобби 11
+2026-12-28 07:29:49,500 [INFO] services.game_service: Игрок P1 добавлен в лобби 11
+2026-12-28 07:29:49,506 [INFO] services.game_service: Игрок P2 добавлен в лобби 11
+2026-12-28 07:29:49,512 [INFO] services.game_service: Игрок P3 добавлен в лобби 11
+2026-12-28 07:29:49,516 [WARNING] django.request: Bad Request: /api/lobby/11/player/
+2026-12-28 07:29:49,523 [INFO] services.game_service: Лобби 12 создано
+2026-12-28 07:29:49,532 [INFO] services.game_service: Игрок A добавлен в лобби 12
+2026-12-28 07:29:49,540 [INFO] services.game_service: Игрок B добавлен в лобби 12
+2026-12-28 07:29:49,554 [INFO] services.game_service: Игра 12 началась
+2026-12-28 07:29:49,572 [WARNING] django.request: Bad Request: /api/game/12/play/
+2026-12-28 07:29:49,577 [INFO] services.game_service: Лобби 13 создано
+2026-12-28 07:29:49,583 [INFO] services.game_service: Игрок A добавлен в лобби 13
+2026-12-28 07:29:49,591 [INFO] services.game_service: Игрок B добавлен в лобби 13
+2026-12-28 07:29:49,604 [INFO] services.game_service: Игра 13 началась
+2026-12-28 07:29:49,617 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:29:49,628 [INFO] services.game_service: Лобби 14 создано
+2026-12-28 07:29:49,633 [INFO] services.game_service: Игрок A добавлен в лобби 14
+2026-12-28 07:29:49,638 [INFO] services.game_service: Игрок B добавлен в лобби 14
+2026-12-28 07:29:49,647 [INFO] services.game_service: Игра 14 началась
+2026-12-28 07:29:49,664 [INFO] services.game_service: Игрок A взял карту red 1
+2026-12-28 07:29:49,672 [INFO] services.game_service: Лобби 15 создано
+2026-12-28 07:29:49,677 [INFO] services.game_service: Игрок A добавлен в лобби 15
+2026-12-28 07:29:49,683 [INFO] services.game_service: Игрок B добавлен в лобби 15
+2026-12-28 07:29:49,689 [INFO] services.game_service: Игрок C добавлен в лобби 15
+2026-12-28 07:29:49,700 [INFO] services.game_service: Игра 15 началась
+2026-12-28 07:29:49,712 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:29:49,722 [INFO] services.game_service: Лобби 16 создано
+2026-12-28 07:29:49,728 [INFO] services.game_service: Игрок A добавлен в лобби 16
+2026-12-28 07:29:49,734 [INFO] services.game_service: Игрок B добавлен в лобби 16
+2026-12-28 07:29:49,740 [INFO] services.game_service: Игрок C добавлен в лобби 16
+2026-12-28 07:29:49,750 [INFO] services.game_service: Игра 16 началась
+2026-12-28 07:29:49,761 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:29:49,771 [INFO] services.game_service: Лобби 17 создано
+2026-12-28 07:29:49,777 [INFO] services.game_service: Игрок A добавлен в лобби 17
+2026-12-28 07:29:49,783 [INFO] services.game_service: Игрок B добавлен в лобби 17
+2026-12-28 07:29:49,792 [INFO] services.game_service: Игра 17 началась
+2026-12-28 07:29:49,802 [WARNING] django.request: Bad Request: /api/game/17/play/
+2026-12-28 07:29:49,807 [INFO] services.game_service: Лобби 18 создано
+2026-12-28 07:29:49,812 [INFO] services.game_service: Игрок A добавлен в лобби 18
+2026-12-28 07:29:49,817 [INFO] services.game_service: Игрок B добавлен в лобби 18
+2026-12-28 07:29:49,826 [INFO] services.game_service: Игра 18 началась
+2026-12-28 07:29:49,837 [INFO] services.game_service: Игрок A победил!
+2026-12-28 07:29:49,847 [INFO] services.game_service: Лобби 19 создано
+2026-12-28 07:29:49,853 [INFO] services.game_service: Игрок A добавлен в лобби 19
+2026-12-28 07:29:49,860 [INFO] services.game_service: Игрок B добавлен в лобби 19
+2026-12-28 07:29:49,869 [INFO] services.game_service: Игра 19 началась
+2026-12-28 07:29:49,881 [INFO] services.game_service: Игрок A победил!
+2026-12-29 16:37:10,531 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,533 [INFO] services.game_service: Р›РѕР±Р±Рё 1 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,534 [INFO] api.views: add_player: game=1, nickname=A, color=red
+2026-12-29 16:37:10,540 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 1
+2026-12-29 16:37:10,541 [INFO] api.views: add_player: game=1, nickname=B, color=blue
+2026-12-29 16:37:10,546 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 1
+2026-12-29 16:37:10,547 [INFO] api.views: start_game: game=1
+2026-12-29 16:37:10,557 [INFO] services.game_service: РРіСЂР° 1 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,564 [INFO] api.views: add_player: game=1, nickname=C, color=green
+2026-12-29 16:37:10,566 [WARNING] api.views: add_player РѕС€РёР±РєР°: Р”РѕР±Р°РІР»СЏС‚СЊ РёРіСЂРѕРєРѕРІ РјРѕР¶РЅРѕ С‚РѕР»СЊРєРѕ РІ Р»РѕР±Р±Рё | game=1
+2026-12-29 16:37:10,567 [WARNING] django.request: Bad Request: /api/lobby/1/player/
+2026-12-29 16:37:10,571 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,572 [INFO] services.game_service: Р›РѕР±Р±Рё 2 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,573 [INFO] api.views: add_player: game=2, nickname=A, color=red
+2026-12-29 16:37:10,578 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 2
+2026-12-29 16:37:10,579 [INFO] api.views: add_player: game=2, nickname=B, color=blue
+2026-12-29 16:37:10,585 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 2
+2026-12-29 16:37:10,585 [INFO] api.views: start_game: game=2
+2026-12-29 16:37:10,594 [INFO] services.game_service: РРіСЂР° 2 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,600 [INFO] api.views: play_card: game=2, player=3, card=purple 99, chosen=None
+2026-12-29 16:37:10,602 [WARNING] api.views: play_card РѕС€РёР±РєР°: РўР°РєРѕР№ РєР°СЂС‚С‹ РЅРµС‚ РІ СЂСѓРєРµ | game=2, player=3
+2026-12-29 16:37:10,602 [WARNING] django.request: Bad Request: /api/game/2/play/
+2026-12-29 16:37:10,605 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,606 [INFO] services.game_service: Р›РѕР±Р±Рё 3 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,607 [INFO] api.views: add_player: game=3, nickname=A, color=red
+2026-12-29 16:37:10,612 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 3
+2026-12-29 16:37:10,613 [INFO] api.views: add_player: game=3, nickname=B, color=blue
+2026-12-29 16:37:10,617 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 3
+2026-12-29 16:37:10,618 [INFO] api.views: start_game: game=3
+2026-12-29 16:37:10,627 [INFO] services.game_service: РРіСЂР° 3 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,634 [INFO] api.views: play_card: game=3, player=5, card=green 2, chosen=None
+2026-12-29 16:37:10,636 [WARNING] api.views: play_card РѕС€РёР±РєР°: Р­С‚Сѓ РєР°СЂС‚Сѓ РЅРµР»СЊР·СЏ СЃС‹РіСЂР°С‚СЊ | game=3, player=5
+2026-12-29 16:37:10,637 [WARNING] django.request: Bad Request: /api/game/3/play/
+2026-12-29 16:37:10,639 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,640 [INFO] services.game_service: Р›РѕР±Р±Рё 4 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,641 [INFO] api.views: add_player: game=4, nickname=A, color=red
+2026-12-29 16:37:10,645 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 4
+2026-12-29 16:37:10,646 [INFO] api.views: add_player: game=4, nickname=B, color=blue
+2026-12-29 16:37:10,651 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 4
+2026-12-29 16:37:10,651 [INFO] api.views: start_game: game=4
+2026-12-29 16:37:10,659 [INFO] services.game_service: РРіСЂР° 4 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,664 [INFO] api.views: play_card: game=4, player=8, card=blue 4, chosen=None
+2026-12-29 16:37:10,665 [WARNING] api.views: play_card РѕС€РёР±РєР°: РЎРµР№С‡Р°СЃ РЅРµ С‚РІРѕР№ С…РѕРґ | game=4, player=8
+2026-12-29 16:37:10,666 [WARNING] django.request: Bad Request: /api/game/4/play/
+2026-12-29 16:37:10,669 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,670 [INFO] services.game_service: Р›РѕР±Р±Рё 5 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,670 [INFO] api.views: add_player: game=5, nickname=A, color=red
+2026-12-29 16:37:10,675 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 5
+2026-12-29 16:37:10,676 [INFO] api.views: add_player: game=5, nickname=B, color=blue
+2026-12-29 16:37:10,680 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 5
+2026-12-29 16:37:10,681 [INFO] api.views: start_game: game=5
+2026-12-29 16:37:10,688 [INFO] services.game_service: РРіСЂР° 5 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,696 [INFO] api.views: coin_toss: game=5
+2026-12-29 16:37:10,700 [INFO] services.game_service: Р–СЂРµР±РёР№: РїРµСЂРІС‹Р№ РёРіСЂРѕРє id=10
+2026-12-29 16:37:10,704 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,706 [INFO] services.game_service: Р›РѕР±Р±Рё 6 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,707 [INFO] api.views: add_player: game=6, nickname=A, color=red
+2026-12-29 16:37:10,712 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 6
+2026-12-29 16:37:10,713 [INFO] api.views: add_player: game=6, nickname=B, color=blue
+2026-12-29 16:37:10,718 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 6
+2026-12-29 16:37:10,719 [INFO] api.views: add_player: game=6, nickname=C, color=green
+2026-12-29 16:37:10,724 [INFO] services.game_service: РРіСЂРѕРє C РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 6
+2026-12-29 16:37:10,725 [INFO] api.views: start_game: game=6
+2026-12-29 16:37:10,735 [INFO] services.game_service: РРіСЂР° 6 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,743 [INFO] api.views: play_card: game=6, player=11, card=red draw2, chosen=None
+2026-12-29 16:37:10,746 [INFO] services.game_service: РРіСЂРѕРє A РїРѕР±РµРґРёР»!
+2026-12-29 16:37:10,760 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,761 [INFO] services.game_service: Р›РѕР±Р±Рё 7 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,761 [INFO] api.views: add_player: game=7, nickname=A, color=red
+2026-12-29 16:37:10,766 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 7
+2026-12-29 16:37:10,767 [INFO] api.views: add_player: game=7, nickname=B, color=blue
+2026-12-29 16:37:10,773 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 7
+2026-12-29 16:37:10,773 [INFO] api.views: start_game: game=7
+2026-12-29 16:37:10,782 [INFO] services.game_service: РРіСЂР° 7 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,789 [INFO] api.views: draw_card: game=7, player=14
+2026-12-29 16:37:10,795 [INFO] services.game_service: РРіСЂРѕРє A РІР·СЏР» РєР°СЂС‚Сѓ blue 1
+2026-12-29 16:37:10,803 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,804 [INFO] services.game_service: Р›РѕР±Р±Рё 8 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,804 [INFO] api.views: add_player: game=8, nickname=A, color=red
+2026-12-29 16:37:10,809 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 8
+2026-12-29 16:37:10,810 [INFO] api.views: add_player: game=8, nickname=B, color=red
+2026-12-29 16:37:10,813 [WARNING] api.views: add_player РѕС€РёР±РєР°: Р¦РІРµС‚ red СѓР¶Рµ Р·Р°РЅСЏС‚ | game=8
+2026-12-29 16:37:10,813 [WARNING] django.request: Bad Request: /api/lobby/8/player/
+2026-12-29 16:37:10,816 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,817 [INFO] services.game_service: Р›РѕР±Р±Рё 9 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,818 [INFO] api.views: add_player: game=9, nickname=A, color=red
+2026-12-29 16:37:10,823 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 9
+2026-12-29 16:37:10,824 [INFO] api.views: add_player: game=9, nickname=A, color=blue
+2026-12-29 16:37:10,826 [WARNING] api.views: add_player РѕС€РёР±РєР°: РќРёРє A СѓР¶Рµ Р·Р°РЅСЏС‚ | game=9
+2026-12-29 16:37:10,826 [WARNING] django.request: Bad Request: /api/lobby/9/player/
+2026-12-29 16:37:10,829 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,831 [INFO] services.game_service: Р›РѕР±Р±Рё 10 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,832 [INFO] api.views: add_player: game=10, nickname=Katya, color=red
+2026-12-29 16:37:10,837 [INFO] services.game_service: РРіСЂРѕРє Katya РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 10
+2026-12-29 16:37:10,838 [INFO] api.views: add_bot: game=10
+2026-12-29 16:37:10,843 [INFO] services.game_service: Р‘РѕС‚ РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 10
+2026-12-29 16:37:10,844 [INFO] api.views: add_player: game=10, nickname=Bot, color=blue
+2026-12-29 16:37:10,845 [WARNING] api.views: add_player РѕС€РёР±РєР°: РќРёРє 'Bot' Р·Р°СЂРµР·РµСЂРІРёСЂРѕРІР°РЅ РґР»СЏ Р±РѕС‚Р° | game=10
+2026-12-29 16:37:10,845 [WARNING] django.request: Bad Request: /api/lobby/10/player/
+2026-12-29 16:37:10,845 [INFO] api.views: start_game: game=10
+2026-12-29 16:37:10,853 [INFO] services.game_service: РРіСЂР° 10 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,858 [INFO] api.views: coin_toss: game=10
+2026-12-29 16:37:10,861 [INFO] services.game_service: Р–СЂРµР±РёР№: РїРµСЂРІС‹Р№ РёРіСЂРѕРє id=18
+2026-12-29 16:37:10,865 [INFO] api.views: play_card: game=10, player=18, card=red 7, chosen=None
+2026-12-29 16:37:10,883 [INFO] api.views: create_lobby: deck_type=mini
+2026-12-29 16:37:10,884 [INFO] services.game_service: Р›РѕР±Р±Рё 11 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,884 [INFO] api.views: add_player: game=11, nickname=P0, color=red
+2026-12-29 16:37:10,889 [INFO] services.game_service: РРіСЂРѕРє P0 РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 11
+2026-12-29 16:37:10,889 [INFO] api.views: add_player: game=11, nickname=P1, color=blue
+2026-12-29 16:37:10,894 [INFO] services.game_service: РРіСЂРѕРє P1 РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 11
+2026-12-29 16:37:10,895 [INFO] api.views: add_player: game=11, nickname=P2, color=green
+2026-12-29 16:37:10,899 [INFO] services.game_service: РРіСЂРѕРє P2 РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 11
+2026-12-29 16:37:10,899 [INFO] api.views: add_player: game=11, nickname=P3, color=yellow
+2026-12-29 16:37:10,904 [INFO] services.game_service: РРіСЂРѕРє P3 РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 11
+2026-12-29 16:37:10,905 [INFO] api.views: add_player: game=11, nickname=P5, color=purple
+2026-12-29 16:37:10,907 [WARNING] api.views: add_player РѕС€РёР±РєР°: Р”РѕСЃС‚РёРіРЅСѓС‚ РјР°РєСЃРёРјСѓРј РёРіСЂРѕРєРѕРІ РґР»СЏ СЌС‚РѕРіРѕ С‚РёРїР° РєРѕР»РѕРґС‹ | game=11
+2026-12-29 16:37:10,908 [WARNING] django.request: Bad Request: /api/lobby/11/player/
+2026-12-29 16:37:10,911 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,911 [INFO] services.game_service: Р›РѕР±Р±Рё 12 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,912 [INFO] api.views: add_player: game=12, nickname=A, color=red
+2026-12-29 16:37:10,916 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 12
+2026-12-29 16:37:10,917 [INFO] api.views: add_player: game=12, nickname=B, color=blue
+2026-12-29 16:37:10,921 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 12
+2026-12-29 16:37:10,922 [INFO] api.views: start_game: game=12
+2026-12-29 16:37:10,930 [INFO] services.game_service: РРіСЂР° 12 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,937 [INFO] api.views: play_card: game=12, player=24, card=green 5, chosen=None
+2026-12-29 16:37:10,939 [WARNING] api.views: play_card РѕС€РёР±РєР°: Р­С‚Сѓ РєР°СЂС‚Сѓ РЅРµР»СЊР·СЏ СЃС‹РіСЂР°С‚СЊ | game=12, player=24
+2026-12-29 16:37:10,939 [WARNING] django.request: Bad Request: /api/game/12/play/
+2026-12-29 16:37:10,942 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,942 [INFO] services.game_service: Р›РѕР±Р±Рё 13 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,943 [INFO] api.views: add_player: game=13, nickname=A, color=red
+2026-12-29 16:37:10,947 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 13
+2026-12-29 16:37:10,948 [INFO] api.views: add_player: game=13, nickname=B, color=blue
+2026-12-29 16:37:10,952 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 13
+2026-12-29 16:37:10,953 [INFO] api.views: start_game: game=13
+2026-12-29 16:37:10,960 [INFO] services.game_service: РРіСЂР° 13 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:10,967 [INFO] api.views: play_card: game=13, player=26, card=red 5, chosen=None
+2026-12-29 16:37:10,971 [INFO] services.game_service: РРіСЂРѕРє A РїРѕР±РµРґРёР»!
+2026-12-29 16:37:10,981 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:10,982 [INFO] services.game_service: Р›РѕР±Р±Рё 14 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:10,982 [INFO] api.views: add_player: game=14, nickname=A, color=red
+2026-12-29 16:37:10,987 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 14
+2026-12-29 16:37:10,988 [INFO] api.views: add_player: game=14, nickname=B, color=blue
+2026-12-29 16:37:10,992 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 14
+2026-12-29 16:37:10,993 [INFO] api.views: start_game: game=14
+2026-12-29 16:37:11,002 [INFO] services.game_service: РРіСЂР° 14 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:11,008 [INFO] api.views: draw_card: game=14, player=28
+2026-12-29 16:37:11,014 [INFO] services.game_service: РРіСЂРѕРє A РІР·СЏР» РєР°СЂС‚Сѓ red 1
+2026-12-29 16:37:11,021 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:11,022 [INFO] services.game_service: Р›РѕР±Р±Рё 15 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:11,023 [INFO] api.views: add_player: game=15, nickname=A, color=red
+2026-12-29 16:37:11,027 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 15
+2026-12-29 16:37:11,028 [INFO] api.views: add_player: game=15, nickname=B, color=blue
+2026-12-29 16:37:11,033 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 15
+2026-12-29 16:37:11,034 [INFO] api.views: add_player: game=15, nickname=C, color=green
+2026-12-29 16:37:11,038 [INFO] services.game_service: РРіСЂРѕРє C РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 15
+2026-12-29 16:37:11,039 [INFO] api.views: start_game: game=15
+2026-12-29 16:37:11,050 [INFO] services.game_service: РРіСЂР° 15 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:11,057 [INFO] api.views: play_card: game=15, player=30, card=red reverse, chosen=None
+2026-12-29 16:37:11,060 [INFO] services.game_service: РРіСЂРѕРє A РїРѕР±РµРґРёР»!
+2026-12-29 16:37:11,070 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:11,071 [INFO] services.game_service: Р›РѕР±Р±Рё 16 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:11,071 [INFO] api.views: add_player: game=16, nickname=A, color=red
+2026-12-29 16:37:11,076 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 16
+2026-12-29 16:37:11,076 [INFO] api.views: add_player: game=16, nickname=B, color=blue
+2026-12-29 16:37:11,081 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 16
+2026-12-29 16:37:11,082 [INFO] api.views: add_player: game=16, nickname=C, color=green
+2026-12-29 16:37:11,087 [INFO] services.game_service: РРіСЂРѕРє C РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 16
+2026-12-29 16:37:11,088 [INFO] api.views: start_game: game=16
+2026-12-29 16:37:11,099 [INFO] services.game_service: РРіСЂР° 16 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:11,106 [INFO] api.views: play_card: game=16, player=33, card=red skip, chosen=None
+2026-12-29 16:37:11,109 [INFO] services.game_service: РРіСЂРѕРє A РїРѕР±РµРґРёР»!
+2026-12-29 16:37:11,118 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:11,119 [INFO] services.game_service: Р›РѕР±Р±Рё 17 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:11,120 [INFO] api.views: add_player: game=17, nickname=A, color=red
+2026-12-29 16:37:11,124 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 17
+2026-12-29 16:37:11,125 [INFO] api.views: add_player: game=17, nickname=B, color=blue
+2026-12-29 16:37:11,130 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 17
+2026-12-29 16:37:11,131 [INFO] api.views: start_game: game=17
+2026-12-29 16:37:11,138 [INFO] services.game_service: РРіСЂР° 17 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:11,146 [INFO] api.views: play_card: game=17, player=36, card=wild wild, chosen=None
+2026-12-29 16:37:11,148 [WARNING] api.views: play_card РѕС€РёР±РєР°: Р”Р»СЏ wild РЅСѓР¶РЅРѕ РІС‹Р±СЂР°С‚СЊ С†РІРµС‚ | game=17, player=36
+2026-12-29 16:37:11,148 [WARNING] django.request: Bad Request: /api/game/17/play/
+2026-12-29 16:37:11,151 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:11,152 [INFO] services.game_service: Р›РѕР±Р±Рё 18 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:11,153 [INFO] api.views: add_player: game=18, nickname=A, color=red
+2026-12-29 16:37:11,157 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 18
+2026-12-29 16:37:11,158 [INFO] api.views: add_player: game=18, nickname=B, color=blue
+2026-12-29 16:37:11,164 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 18
+2026-12-29 16:37:11,165 [INFO] api.views: start_game: game=18
+2026-12-29 16:37:11,173 [INFO] services.game_service: РРіСЂР° 18 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:11,179 [INFO] api.views: play_card: game=18, player=38, card=wild wild, chosen=green
+2026-12-29 16:37:11,182 [INFO] services.game_service: РРіСЂРѕРє A РїРѕР±РµРґРёР»!
+2026-12-29 16:37:11,192 [INFO] api.views: create_lobby: deck_type=special
+2026-12-29 16:37:11,193 [INFO] services.game_service: Р›РѕР±Р±Рё 19 СЃРѕР·РґР°РЅРѕ
+2026-12-29 16:37:11,193 [INFO] api.views: add_player: game=19, nickname=A, color=red
+2026-12-29 16:37:11,198 [INFO] services.game_service: РРіСЂРѕРє A РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 19
+2026-12-29 16:37:11,198 [INFO] api.views: add_player: game=19, nickname=B, color=blue
+2026-12-29 16:37:11,203 [INFO] services.game_service: РРіСЂРѕРє B РґРѕР±Р°РІР»РµРЅ РІ Р»РѕР±Р±Рё 19
+2026-12-29 16:37:11,203 [INFO] api.views: start_game: game=19
+2026-12-29 16:37:11,211 [INFO] services.game_service: РРіСЂР° 19 РЅР°С‡Р°Р»Р°СЃСЊ
+2026-12-29 16:37:11,218 [INFO] api.views: play_card: game=19, player=40, card=red 5, chosen=None
+2026-12-29 16:37:11,221 [INFO] services.game_service: РРіСЂРѕРє A РїРѕР±РµРґРёР»!

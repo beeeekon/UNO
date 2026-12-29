@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <!-- ЛОББИ -->
+    <section id="lobby-screen">
+        <div id="lobby-toast" class="toast hidden"></div>
+        <div class="lobby-container">
+            <h1>UNO — Лобби</h1>
+
+            <div class="row center">
+                <label>Колода:</label>
+                <select id="deck-type">
+                    <option value="mini">Мини 4-9 (38)</option>
+                    <option value="classic">Классика (76)</option>
+                    <option value="special">Полная (108)</option>
+                </select>
+                <button id="create-lobby-btn">Создать лобби</button>
+            </div>
+
+            <div id="lobby-info" class="hidden">
+                <p class="game-id">ID игры: <span id="game-id-display"></span></p>
+
+                <div class="nick-wrapper">
+                    <input type="text" id="nickname" placeholder="Ник">
+                    <button type="button" id="nick-clear-btn" title="Очистить">✕</button>
+                </div>
+
+                <div class="color-picker" id="player-color-picker">
+                    <button type="button" class="color-btn selected" data-color="red" style="--c:#ff5252">Красный</button>
+                    <button type="button" class="color-btn" data-color="blue" style="--c:#42a5f5">Синий</button>
+                    <button type="button" class="color-btn" data-color="green" style="--c:#66bb6a">Зелёный</button>
+                    <button type="button" class="color-btn" data-color="yellow" style="--c:#ffca28">Жёлтый</button>
+                    <button type="button" class="color-btn" data-color="purple" style="--c:#ab47bc">Фиолетовый</button>
+                    <button type="button" class="color-btn" data-color="orange" style="--c:#ffa726">Оранжевый</button>
+                    <button type="button" class="color-btn" data-color="pink" style="--c:#ec407a">Розовый</button>
+                    <button type="button" class="color-btn" data-color="cyan" style="--c:#26c6da">Голубой</button>
+                    <button type="button" class="color-btn" data-color="brown" style="--c:#8d6e63">Коричневый</button>
+                    <button type="button" class="color-btn" data-color="gray" style="--c:#9e9e9e">Серый</button>
+                </div>
+
+                <div class="row center">
+                    <button id="add-player-btn">Добавить игрока</button>
+                    <button id="add-bot-btn">Добавить бота</button>
+                </div>
+
+                <ul id="lobby-players"></ul>
+                <button id="start-game-btn">Начать игру</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ИГРА -->
+    <section id="game-screen" class="hidden">
+        <div id="toast" class="toast hidden"></div>
+
+        <div id="top-panel">
+            <span>Статус: <b id="game-status"></b></span>
+            <button id="refresh-btn">Обновить</button>
+            <span id="direction-badge">Направление: <b id="direction-text">по часовой</b> <span id="direction-indicator">↻</span></span>
+            <button id="toss-btn">Бросить жребий</button>
+            <button id="finish-btn" class="danger">Завершить досрочно</button>
+        </div>
+
+        <div id="table-area">
+            <svg id="arrows-svg"></svg>
+            <div id="players-circle"></div>
+            <div id="table-center">
+                <div id="deck-zone">
+                    <div id="deck-stack"></div>
+                    <div class="zone-label">Колода</div>
+                </div>
+                <div id="discard-zone">
+                    <div id="discard-stack"></div>
+                    <div class="zone-label">Бито</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="bottom-panel">
+            <div id="hand"></div>
+            <button id="draw-btn">Взять карту</button>
+        </div>
+
+        <div id="wild-color-picker" class="hidden">
+            <p>Выбери цвет:</p>
+            <button class="wild-color" data-color="red">Красный</button>
+            <button class="wild-color" data-color="blue">Синий</button>
+            <button class="wild-color" data-color="green">Зелёный</button>
+            <button class="wild-color" data-color="yellow">Жёлтый</button>
+        </div>
+    </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
